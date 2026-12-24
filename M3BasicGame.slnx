@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="M3BasicGame/Content/Content.csproj" />
+  <Project Path="M3BasicGame/Platforms/DesktopGL/M3BasicGame.DesktopGL.csproj" />
+</Solution>

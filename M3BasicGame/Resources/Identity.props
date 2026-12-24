@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <!-- Executable name -->
+    <AssemblyName>M3BasicGame</AssemblyName>
+    <AssemblyTitle>M3BasicGame</AssemblyTitle>
+    <!-- Used in the macOS bundle manifest -->
+    <ApplicationId>com.companyname.m3basicgame</ApplicationId>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+  </PropertyGroup>
+</Project>
