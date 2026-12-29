@@ -1,0 +1,10 @@
+{
+  // Заголовок окна.
+  "title": "M3BasicGame",
+
+  // Размер окна в пикселях. Поле (board.json) и строка очков (hud.json) должны в него помещаться.
+  "width": 720,
+  "height": 780,
+
+  "backgroundColor": "#1B1E2B"
+}

@@ -1,0 +1,11 @@
+{
+  // Кнопка в главном меню. Размер в пикселях.
+  "playButton": {
+    "text": "Play",
+    "width": 240,
+    "height": 88,
+    "color": "#388E60",
+    "hoveredColor": "#48B078",
+    "textColor": "#FFFFFF"
+  }
+}

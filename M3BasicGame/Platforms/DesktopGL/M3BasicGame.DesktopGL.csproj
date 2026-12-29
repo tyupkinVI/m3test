@@ -22,6 +22,10 @@
         </EmbeddedResource>
     </ItemGroup>
     <ItemGroup>
+        <Content Include="..\..\Resources\Match3\*.png" LinkBase="Content\Match3" CopyToOutputDirectory="PreserveNewest"/>
+        <Content Include="..\..\Settings\*.json" LinkBase="Settings" CopyToOutputDirectory="PreserveNewest"/>
+    </ItemGroup>
+    <ItemGroup>
         <Compile Include="..\..\Source\**\*.cs"/>
     </ItemGroup>
     <ItemGroup>

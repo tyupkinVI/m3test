@@ -12,7 +12,7 @@ public class Builder : ContentBuilder
     {
         var content = new ContentCollection();
 
-        // Register assets here, e.g. content.Include<WildcardRule>("*.png");
+        content.Include<WildcardRule>("Fonts/*.spritefont");
 
         return content;
     }
