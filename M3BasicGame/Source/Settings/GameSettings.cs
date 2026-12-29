@@ -1,6 +1,4 @@
-// Включено, чтобы null в файле настроек считался ошибкой.
-#nullable enable
-
+using System;
 using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -63,7 +61,7 @@ public sealed record GameSettings(
         {
             throw new SettingsException($"{fileName}, строка {exception.LineNumber + 1}, {exception.Path}: {exception.Message}", exception);
         }
-        catch (IOException exception)
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
             throw new SettingsException($"{fileName}: не удалось прочитать файл. {exception.Message}", exception);
         }

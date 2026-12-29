@@ -1,6 +1,3 @@
-// Включено, чтобы null в файле настроек считался ошибкой.
-#nullable enable
-
 using Microsoft.Xna.Framework;
 
 namespace M3BasicGame.Settings;

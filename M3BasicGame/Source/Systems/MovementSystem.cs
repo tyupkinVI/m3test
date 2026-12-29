@@ -8,8 +8,6 @@ namespace M3BasicGame.Systems;
 /// <summary>Передвигает сущности с компонентом <see cref="Movement"/> и запоминает, какие двигались последними.</summary>
 public sealed class MovementSystem : IUpdateSystem
 {
-    private long _lastMoveNumber;
-
     public void Update(World world, in Frame frame)
     {
         foreach (var entity in world.Query<Movement, Transform>())
@@ -23,9 +21,17 @@ public sealed class MovementSystem : IUpdateSystem
             if (movement.Elapsed >= movement.Duration)
             {
                 world.Remove<Movement>(entity);
-                world.Set(entity, new LastMove(++_lastMoveNumber));
+                world.Set(entity, new LastMove(NextMoveNumber(world)));
             }
         }
+    }
+
+    private static long NextMoveNumber(World world)
+    {
+        foreach (var entity in world.Query<MoveCounter>())
+            return ++world.Get<MoveCounter>(entity).Count;
+
+        throw new InvalidOperationException("В мире нет счётчика движений.");
     }
 
     private static float Ease(in Movement movement, float progress) => movement.Easing switch

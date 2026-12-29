@@ -4,7 +4,7 @@ using M3BasicGame.Board;
 using M3BasicGame.Components;
 using M3BasicGame.Ecs;
 
-namespace M3BasicGame.Systems;
+namespace M3BasicGame.Rendering;
 
 /// <summary>Рисование, обрезанное по границам поля и смещённое его тряской.</summary>
 public static class BoardClipping

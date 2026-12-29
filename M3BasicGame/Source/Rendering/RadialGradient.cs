@@ -2,7 +2,7 @@ using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
-namespace M3BasicGame;
+namespace M3BasicGame.Rendering;
 
 /// <summary>Создаёт белые круглые текстуры, прозрачность которых меняется от центра к краю.</summary>
 public static class RadialGradient

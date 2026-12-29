@@ -11,13 +11,8 @@ namespace M3BasicGame.Systems;
 public sealed class DestroyerSystem : IUpdateSystem
 {
     private readonly int _boardSize;
-    private readonly float _vanishDuration;
 
-    public DestroyerSystem(BoardSettings board, AnimationSettings animation)
-    {
-        _boardSize = board.Size;
-        _vanishDuration = animation.VanishDuration;
-    }
+    public DestroyerSystem(BoardSettings board) => _boardSize = board.Size;
 
     public void Update(World world, in Frame frame)
     {
@@ -40,7 +35,7 @@ public sealed class DestroyerSystem : IUpdateSystem
                     destroyer.Origin.Row + destroyer.RowStep * destroyer.PassedCells);
 
                 if (BoardGrid.Contains(cell, _boardSize) && grid[cell] is { } piece)
-                    world.Set(piece, new Vanishing(_vanishDuration));
+                    world.Set(piece, new Vanishing());
             }
 
             if (!world.Has<Movement>(entity))

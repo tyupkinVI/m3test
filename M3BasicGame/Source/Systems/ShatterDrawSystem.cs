@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework.Graphics;
 using M3BasicGame.Board;
 using M3BasicGame.Components;
 using M3BasicGame.Ecs;
+using M3BasicGame.Rendering;
 using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;
@@ -27,6 +28,21 @@ public sealed class ShatterDrawSystem : IDrawSystem
     /// <summary>Начальная скорость вверх относительно наибольшей скорости разлёта.</summary>
     private const float Lift = 0.14f;
 
+    private static readonly ValueSpan GlowSize = new(0.9f, 1.6f);
+
+    /// <summary>Разброс направления осколков в радианах.</summary>
+    private const float PartSpread = 0.9f;
+
+    /// <summary>Насколько осколок уменьшается к концу полёта.</summary>
+    private const float PartShrinking = 0.75f;
+
+    /// <summary>Скорость среднего осколка относительно остальных.</summary>
+    private const float CentralPartSpeed = 0.3f;
+
+    // Доля от наибольшего времени жизни и наибольшей скорости из настроек.
+    private static readonly ValueSpan PartDurationPart = new(0.6f, 1);
+    private static readonly ValueSpan PartSpeedPart = new(0.5f, 1);
+
     private readonly GameAssets _assets;
     private readonly BoardLayout _layout;
     private readonly BoardSettings _board;
@@ -48,11 +64,12 @@ public sealed class ShatterDrawSystem : IDrawSystem
         foreach (var entity in world.Query<Shatter>())
         {
             var shatter = world.Get<Shatter>(entity);
-            var time = shatter.Elapsed - _settings.FlashDuration;
+            var elapsed = world.Get<Lifetime>(entity).Elapsed;
+            var time = elapsed - _settings.FlashDuration;
 
             if (time < 0)
             {
-                DrawFlash(spriteBatch, shatter);
+                DrawFlash(spriteBatch, shatter, elapsed);
                 continue;
             }
 
@@ -65,9 +82,9 @@ public sealed class ShatterDrawSystem : IDrawSystem
         BoardClipping.End(spriteBatch);
     }
 
-    private void DrawFlash(SpriteBatch spriteBatch, Shatter shatter)
+    private void DrawFlash(SpriteBatch spriteBatch, Shatter shatter, float elapsed)
     {
-        var progress = shatter.Elapsed / _settings.FlashDuration;
+        var progress = elapsed / _settings.FlashDuration;
         var transform = new Transform(shatter.Cell.ToVector2(), 1 + Swell * progress);
 
         _layout.DrawInCell(spriteBatch, _assets.Pieces[shatter.Kind], transform, _board.PieceScale);
@@ -77,12 +94,13 @@ public sealed class ShatterDrawSystem : IDrawSystem
 
     private void DrawGlow(SpriteBatch spriteBatch, Shatter shatter, float time)
     {
-        var fading = 1 - time / GlowDuration;
-        if (fading <= 0)
+        var progress = time / GlowDuration;
+        if (progress >= 1)
             return;
 
-        var size = 0.9f + 0.7f * (1 - MathF.Pow(fading, 3));
-        _layout.DrawInCell(spriteBatch, _assets.Glow, new Transform(shatter.Cell.ToVector2()), size,
+        var fading = 1 - progress;
+        _layout.DrawInCell(spriteBatch, _assets.Glow, new Transform(shatter.Cell.ToVector2()),
+            GlowSize.At(Curves.EaseOut(progress)),
             GlowColor.Create(_board.Pieces[shatter.Kind].Color, _settings.GlowOpacity * fading * fading));
     }
 
@@ -91,7 +109,7 @@ public sealed class ShatterDrawSystem : IDrawSystem
         var count = _settings.PartsPerSide;
         var index = part.Y * count + part.X;
 
-        var progress = time / (_settings.PartDuration * (0.6f + 0.4f * StableRandom.Get(seed, index, 0)));
+        var progress = time / (_settings.PartDuration * PartDurationPart.At(StableRandom.Get(seed, index, 0)));
         if (progress >= 1)
             return;
 
@@ -106,7 +124,7 @@ public sealed class ShatterDrawSystem : IDrawSystem
 
         var position = _layout.ToScreen(shatter.Cell.ToVector2() + offset);
         var rotation = _settings.PartSpin * (2 * StableRandom.Get(seed, index, 1) - 1) * time;
-        var scale = size * (1 - 0.75f * progress * progress) * _layout.CellSize;
+        var scale = size * (1 - PartShrinking * progress * progress) * _layout.CellSize;
         var opacity = 1 - progress * progress * progress;
 
         Draw(_assets.Pieces[shatter.Kind], opacity);
@@ -130,10 +148,10 @@ public sealed class ShatterDrawSystem : IDrawSystem
     /// <summary>Осколок летит от центра элемента с небольшим случайным отклонением, средний — почти на месте.</summary>
     private Vector2 GetVelocity(Vector2 start, int seed, int index)
     {
-        var angle = MathF.Atan2(start.Y, start.X) + 0.9f * (StableRandom.Get(seed, index, 2) - 0.5f);
-        var speed = _settings.PartSpeed * (0.5f + 0.5f * StableRandom.Get(seed, index, 3));
+        var angle = MathF.Atan2(start.Y, start.X) + PartSpread * (StableRandom.Get(seed, index, 2) - 0.5f);
+        var speed = _settings.PartSpeed * PartSpeedPart.At(StableRandom.Get(seed, index, 3));
         if (start == Vector2.Zero)
-            speed *= 0.3f;
+            speed *= CentralPartSpeed;
 
         return new Vector2(MathF.Cos(angle), MathF.Sin(angle)) * speed;
     }

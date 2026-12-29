@@ -2,6 +2,7 @@ using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using M3BasicGame.Components;
 using M3BasicGame.Ecs;
 using M3BasicGame.Scenes;
 using M3BasicGame.Settings;
@@ -12,10 +13,12 @@ public class M3Game : Game
 {
     private readonly GameSettings _settings;
     private readonly GraphicsDeviceManager _graphics;
-    private SpriteBatch _spriteBatch;
-    private SceneFactory _sceneFactory;
-    private Scene _scene;
     private MouseState _previousMouse;
+
+    // Создаются в LoadContent, который вызывается до первого кадра.
+    private SpriteBatch _spriteBatch = null!;
+    private SceneFactory _sceneFactory = null!;
+    private Scene _scene = null!;
 
     public M3Game(GameSettings settings)
     {

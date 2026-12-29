@@ -1,6 +1,6 @@
 using System;
 
-namespace M3BasicGame.Systems;
+namespace M3BasicGame.Rendering;
 
 /// <summary>
 /// Случайные числа для эффектов, одинаковые во всех кадрах: благодаря этому искры и осколки

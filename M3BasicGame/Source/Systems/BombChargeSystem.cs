@@ -30,7 +30,7 @@ public sealed class BombChargeSystem : IUpdateSystem
             ref var transform = ref world.Get<Transform>(entity);
             transform.Position = world.Get<GridPosition>(entity).Cell.ToVector2() + new Vector2(tremble, 0);
             transform.Rotation = MathF.Sin(vanishing.Elapsed * SwingSpeed) * SwingAngle;
-            transform.Scale = GetScale(vanishing.Elapsed / vanishing.Duration);
+            transform.Scale = GetScale(vanishing.Progress);
         }
     }
 

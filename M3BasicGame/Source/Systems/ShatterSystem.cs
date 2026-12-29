@@ -4,7 +4,7 @@ using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;
 
-/// <summary>Раскалывает обычные элементы, которые начали исчезать, и ведёт время осколков.</summary>
+/// <summary>Раскалывает обычные элементы, которые начали исчезать.</summary>
 public sealed class ShatterSystem : IUpdateSystem
 {
     private readonly float _duration;
@@ -14,22 +14,16 @@ public sealed class ShatterSystem : IUpdateSystem
 
     public void Update(World world, in Frame frame)
     {
-        foreach (var entity in world.Query<Shatter>())
-        {
-            ref var shatter = ref world.Get<Shatter>(entity);
-            shatter.Elapsed += frame.Seconds;
-            if (shatter.Elapsed >= _duration)
-                world.Destroy(entity);
-        }
-
         foreach (var entity in world.Query<Vanishing, Piece>())
         {
             if (!IsPlain(world, entity) || world.Has<Shattered>(entity))
                 continue;
 
             world.Set(entity, new Shattered());
-            world.Set(world.Create(),
-                new Shatter(world.Get<GridPosition>(entity).Cell, world.Get<Piece>(entity).Kind));
+
+            var shatter = world.Create();
+            world.Set(shatter, new Shatter(world.Get<GridPosition>(entity).Cell, world.Get<Piece>(entity).Kind));
+            world.Set(shatter, new Lifetime(_duration));
         }
     }
 

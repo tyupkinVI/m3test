@@ -1,5 +1,4 @@
 using Microsoft.Xna.Framework;
-using M3BasicGame.Board;
 
 namespace M3BasicGame.Components;
 

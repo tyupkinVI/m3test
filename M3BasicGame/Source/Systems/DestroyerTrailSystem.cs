@@ -5,7 +5,7 @@ using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;
 
-/// <summary>Оставляет за Разрушителями след и убирает растаявшие частицы.</summary>
+/// <summary>Оставляет за Разрушителями след из тающих частиц.</summary>
 public sealed class DestroyerTrailSystem : IUpdateSystem
 {
     /// <summary>Расстояние между частицами в клетках: они перекрываются и сливаются в сплошную полосу.</summary>
@@ -17,19 +17,11 @@ public sealed class DestroyerTrailSystem : IUpdateSystem
 
     public void Update(World world, in Frame frame)
     {
-        foreach (var entity in world.Query<TrailParticle>())
-        {
-            ref var particle = ref world.Get<TrailParticle>(entity);
-            particle.Elapsed += frame.Seconds;
-            if (particle.Elapsed >= _duration)
-                world.Destroy(entity);
-        }
-
         foreach (var entity in world.Query<Destroyer, Transform>())
             LeaveTrail(world, ref world.Get<Destroyer>(entity), world.Get<Transform>(entity).Position, frame.Seconds);
     }
 
-    private static void LeaveTrail(World world, ref Destroyer destroyer, Vector2 position, float seconds)
+    private void LeaveTrail(World world, ref Destroyer destroyer, Vector2 position, float seconds)
     {
         var origin = destroyer.Origin.ToVector2();
         var direction = new Vector2(destroyer.ColumnStep, destroyer.RowStep);
@@ -42,7 +34,8 @@ public sealed class DestroyerTrailSystem : IUpdateSystem
             var age = seconds * (count - 1 - destroyer.TrailCount) / (count - first);
 
             var particle = world.Create();
-            world.Set(particle, new TrailParticle(destroyer.Kind) { Elapsed = age });
+            world.Set(particle, new TrailParticle(destroyer.Kind));
+            world.Set(particle, new Lifetime(_duration) { Elapsed = age });
             world.Set(particle, new Transform(origin + direction * Spacing * (destroyer.TrailCount + 1)));
         }
     }

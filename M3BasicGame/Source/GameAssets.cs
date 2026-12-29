@@ -1,9 +1,11 @@
+using System;
 using System.IO;
 using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using M3BasicGame.Components;
+using M3BasicGame.Rendering;
 using M3BasicGame.Settings;
 
 namespace M3BasicGame;
@@ -83,9 +85,9 @@ public sealed class GameAssets
             using var stream = TitleContainer.OpenStream($"{directory}/{fileName}");
             return Texture2D.FromStream(graphicsDevice, stream, DefaultColorProcessors.PremultiplyAlpha);
         }
-        catch (IOException exception)
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
-            throw new SettingsException($"{settingsFile}: не найдена картинка \"{fileName}\".", exception);
+            throw new SettingsException($"{settingsFile}: не удалось прочитать картинку \"{fileName}\".", exception);
         }
     }
 }

@@ -1,4 +1,4 @@
-namespace M3BasicGame.Scenes;
+namespace M3BasicGame.Components;
 
 public enum SceneId
 {

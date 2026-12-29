@@ -1,7 +1,5 @@
 using System;
-using System.Collections.Generic;
 using Microsoft.Xna.Framework;
-using M3BasicGame.Board;
 using M3BasicGame.Components;
 using M3BasicGame.Ecs;
 using M3BasicGame.Settings;
@@ -25,69 +23,34 @@ public sealed class SceneFactory
 
     public Scene Create(SceneId id) => id switch
     {
-        SceneId.MainMenu => CreateMainMenu(new World()),
-        SceneId.Game => CreateGame(new World()),
+        SceneId.MainMenu => CreateMainMenu(),
+        SceneId.Game => CreateGame(),
         _ => throw new ArgumentOutOfRangeException(nameof(id), id, null)
     };
 
-    private Scene CreateMainMenu(World world)
+    private Scene CreateMainMenu()
     {
         var window = _settings.Window;
         var button = _settings.Menu.PlayButton;
         var bounds = new Rectangle(
             (window.Width - button.Width) / 2, (window.Height - button.Height) / 2, button.Width, button.Height);
+        var world = new World();
         world.Set(world.Create(), new Button(bounds, button.Text, SceneId.Game));
 
         return new Scene(world, [new ButtonSystem()], [new ButtonDrawSystem(_assets, button)]);
     }
 
-    private Scene CreateGame(World world)
+    private Scene CreateGame()
     {
         var board = _settings.Board;
         var bonuses = _settings.Bonuses;
         var animation = _settings.Animation;
-        var layout = new BoardLayout(_settings.Window.Size, _settings.Hud.Height, board);
-        var pieceFactory = new PieceFactory(board, _random);
-        pieceFactory.FillBoard(world);
-
-        var session = world.Create();
-        world.Set(session, new Score());
-        world.Set(session, new Countdown(_settings.Rules.GameDuration));
-        world.Set(session, new BoardShake());
-
-        // Порядок важен: сначала завершаются анимации, затем поле реагирует на их результат,
-        // и только если оно успокоилось, принимается клик игрока или заканчивается игра.
-        // Бонусы и очки идут после клика, потому что клик тоже запускает бонусы.
-        List<IUpdateSystem> updateSystems =
-        [
-            new CountdownSystem(),
-            new MovementSystem(),
-            new VanishingSystem(),
-            new BombChargeSystem(bonuses.Bomb.Effect),
-            new ThrownSystem(bonuses.Bomb.Effect),
-            new DestroyerTrailSystem(animation.Destroyer),
-            new DestroyerSystem(board, animation),
-            new BlastSystem(bonuses.Bomb.Effect),
-            new ExplosionSystem(board, bonuses.Bomb, animation),
-            new GravitySystem(pieceFactory, board, animation),
-            new MatchSystem(pieceFactory, board, bonuses, animation),
-            new SelectionAnimationSystem(animation.Selection),
-            new SelectionSystem(layout, board, animation),
-            new LineBonusSystem(board, animation),
-            new BombBonusSystem(bonuses.Bomb),
-            new ShatterSystem(animation.Shatter),
-            new ScoreSystem(_settings.Rules),
-            new SwapSystem(animation),
-            new ButtonSystem(),
-            new GameOverSystem(layout, _settings.GameOver)
-        ];
-
-        if (_settings.Cheats.ChangePieceOnRightClick)
-            updateSystems.Add(new ChangePieceCheatSystem(layout, board));
+        var gameplay = new GameplayFactory(_settings, _random);
+        var layout = gameplay.Layout;
 
         return new Scene(
-            world,
-            updateSystems,
+            gameplay.CreateWorld(),
+            gameplay.CreateSystems(),
             [
                 new CellDrawSystem(_assets, layout, board),
                 new BlastLightDrawSystem(_assets, layout, board, bonuses.Bomb),

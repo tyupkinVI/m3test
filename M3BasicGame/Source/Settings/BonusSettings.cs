@@ -1,6 +1,4 @@
-// Включено, чтобы null в файле настроек считался ошибкой.
-#nullable enable
-
+using System.Linq;
 using Microsoft.Xna.Framework;
 
 namespace M3BasicGame.Settings;
@@ -94,6 +92,10 @@ public sealed record ExplosionEffectSettings
     public required float ShakeAmplitude { get; init; }
 
     public required float ShakeDuration { get; init; }
+
+    /// <summary>Сколько длится самая долгая часть эффекта после взрыва.</summary>
+    public float TotalDuration =>
+        new[] { FlashDuration, BallDuration, WaveDuration, LightDuration, SparkDuration, ShakeDuration }.Max();
 
     public void Validate()
     {

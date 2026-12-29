@@ -12,13 +12,13 @@ public sealed class ExplosionSystem : IUpdateSystem
 {
     private readonly int _boardSize;
     private readonly int _radius;
-    private readonly float _vanishDuration;
+    private readonly float _blastDuration;
 
-    public ExplosionSystem(BoardSettings board, BombBonusSettings bomb, AnimationSettings animation)
+    public ExplosionSystem(BoardSettings board, BombBonusSettings bomb)
     {
         _boardSize = board.Size;
         _radius = bomb.ExplosionRadius;
-        _vanishDuration = animation.VanishDuration;
+        _blastDuration = bomb.Effect.TotalDuration;
     }
 
     public void Update(World world, in Frame frame)
@@ -31,9 +31,16 @@ public sealed class ExplosionSystem : IUpdateSystem
                 continue;
 
             DestroyPieces(world, explosion.Center);
-            world.Set(world.Create(), new Blast(explosion.Center, explosion.Kind));
+            CreateBlast(world, explosion);
             world.Destroy(entity);
         }
+    }
+
+    private void CreateBlast(World world, Explosion explosion)
+    {
+        var entity = world.Create();
+        world.Set(entity, new Blast(explosion.Center, explosion.Kind));
+        world.Set(entity, new Lifetime(_blastDuration));
     }
 
     private void DestroyPieces(World world, Cell center)
@@ -45,7 +52,7 @@ public sealed class ExplosionSystem : IUpdateSystem
             if (distance > _radius || grid[cell] is not { } piece)
                 continue;
 
-            world.Set(piece, new Vanishing(_vanishDuration));
+            world.Set(piece, new Vanishing());
 
             // Задетая бомба остаётся на месте: у неё своя анимация перед взрывом.
             if (!world.Has<BombBonus>(piece))

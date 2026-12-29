@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using M3BasicGame.Components;
 using M3BasicGame.Settings;
 
 namespace M3BasicGame.Board;

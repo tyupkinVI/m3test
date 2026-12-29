@@ -10,13 +10,11 @@ public sealed class SelectionSystem : IUpdateSystem
 {
     private readonly BoardLayout _layout;
     private readonly int _boardSize;
-    private readonly float _vanishDuration;
 
-    public SelectionSystem(BoardLayout layout, BoardSettings board, AnimationSettings animation)
+    public SelectionSystem(BoardLayout layout, BoardSettings board)
     {
         _layout = layout;
         _boardSize = board.Size;
-        _vanishDuration = animation.VanishDuration;
     }
 
     public void Update(World world, in Frame frame)
@@ -35,7 +33,7 @@ public sealed class SelectionSystem : IUpdateSystem
         if (selected is { } first && world.Get<GridPosition>(first).Cell.IsAdjacentTo(cell))
             world.Set(world.Create(), new SwapRequest(first, clicked, IsRevert: false));
         else if (world.Has<LineBonus>(clicked) || world.Has<BombBonus>(clicked))
-            world.Set(clicked, new Vanishing(_vanishDuration));
+            world.Set(clicked, new Vanishing());
         else if (selected is null)
             world.Set(clicked, new Selected());
     }

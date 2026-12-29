@@ -1,6 +1,3 @@
-// Включено, чтобы null в файле настроек считался ошибкой.
-#nullable enable
-
 namespace M3BasicGame.Settings;
 
 /// <summary>Правила игры: rules.json.</summary>

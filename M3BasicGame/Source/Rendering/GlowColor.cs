@@ -1,6 +1,6 @@
 using Microsoft.Xna.Framework;
 
-namespace M3BasicGame.Systems;
+namespace M3BasicGame.Rendering;
 
 /// <summary>Цвет света: он прибавляется к тому, что уже нарисовано, а не закрывает его.</summary>
 public static class GlowColor

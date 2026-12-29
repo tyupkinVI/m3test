@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 using M3BasicGame.Board;
 using M3BasicGame.Components;
 using M3BasicGame.Ecs;
+using M3BasicGame.Rendering;
 using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;
@@ -33,7 +34,7 @@ public sealed class BlastLightDrawSystem : IDrawSystem
         foreach (var entity in world.Query<Blast>())
         {
             var blast = world.Get<Blast>(entity);
-            var fading = Math.Max(1 - blast.Elapsed / _settings.Effect.LightDuration, 0);
+            var fading = Math.Max(1 - world.Get<Lifetime>(entity).Elapsed / _settings.Effect.LightDuration, 0);
             var color = GlowColor.Create(
                 _board.Pieces[blast.Kind].Color, _settings.Effect.LightOpacity * fading * fading);
 

@@ -1,5 +1,4 @@
 using Microsoft.Xna.Framework;
-using M3BasicGame.Board;
 
 namespace M3BasicGame.Components;
 
@@ -28,7 +27,16 @@ public record struct Movement(Vector2 From, Vector2 To, float Duration, Easing E
 }
 
 /// <summary>Элемент исчезает. По завершении сущность уничтожается.</summary>
-public record struct Vanishing(float Duration)
+public record struct Vanishing
+{
+    public float Elapsed;
+
+    /// <summary>Пройденная часть анимации, от 0 до 1.</summary>
+    public float Progress;
+}
+
+/// <summary>Сущность уничтожается через Duration секунд.</summary>
+public record struct Lifetime(float Duration)
 {
     public float Elapsed;
 }
@@ -38,7 +46,4 @@ public record struct Shattered;
 
 /// <summary>Осколки элемента. Живут дольше него и на ход игры не влияют.</summary>
 /// <param name="Kind">Разновидность элемента.</param>
-public record struct Shatter(Cell Cell, int Kind)
-{
-    public float Elapsed;
-}
+public record struct Shatter(Cell Cell, int Kind);

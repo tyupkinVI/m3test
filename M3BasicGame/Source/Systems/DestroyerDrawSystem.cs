@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework.Graphics;
 using M3BasicGame.Board;
 using M3BasicGame.Components;
 using M3BasicGame.Ecs;
+using M3BasicGame.Rendering;
 using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;

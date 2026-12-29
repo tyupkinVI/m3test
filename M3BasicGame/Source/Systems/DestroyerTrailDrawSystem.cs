@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 using M3BasicGame.Board;
 using M3BasicGame.Components;
 using M3BasicGame.Ecs;
+using M3BasicGame.Rendering;
 using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;
@@ -35,7 +36,7 @@ public sealed class DestroyerTrailDrawSystem : IDrawSystem
         {
             var particle = world.Get<TrailParticle>(entity);
             var transform = world.Get<Transform>(entity);
-            var fading = 1 - particle.Elapsed / _settings.TrailDuration;
+            var fading = 1 - world.Get<Lifetime>(entity).Elapsed / _settings.TrailDuration;
             var opacity = _settings.TrailOpacity * fading * fading;
             var size = 0.75f * _bonus.DestroyerScale * (0.3f + 0.7f * fading);
 

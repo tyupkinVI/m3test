@@ -1,5 +1,4 @@
 using Microsoft.Xna.Framework;
-using M3BasicGame.Board;
 
 namespace M3BasicGame.Components;
 
@@ -21,10 +20,7 @@ public record struct Explosion(Cell Center, float Delay, int Kind)
 }
 
 /// <summary>Видимая часть случившегося взрыва: вспышка, волна, искры. На ход игры не влияет.</summary>
-public record struct Blast(Cell Center, int Kind)
-{
-    public float Elapsed;
-}
+public record struct Blast(Cell Center, int Kind);
 
 /// <summary>Исчезающий элемент отброшен взрывом. Direction — направление от центра взрыва.</summary>
 public record struct Thrown(Vector2 Direction);
@@ -47,10 +43,10 @@ public record struct Destroyer(Cell Origin, int ColumnStep, int RowStep, int Kin
 
 /// <summary>Частица следа Разрушителя: остаётся на месте и тает. На ход игры не влияет.</summary>
 /// <param name="Kind">Разновидность бонуса: от неё зависит цвет.</param>
-public record struct TrailParticle(int Kind)
-{
-    public float Elapsed;
-}
+public record struct TrailParticle(int Kind);
 
 /// <summary>Когда элемент двигался в последний раз: чем больше номер, тем позже.</summary>
 public record struct LastMove(long Number);
+
+/// <summary>Сколько всего движений завершилось: отсюда берутся номера для <see cref="LastMove"/>.</summary>
+public record struct MoveCounter(long Count);

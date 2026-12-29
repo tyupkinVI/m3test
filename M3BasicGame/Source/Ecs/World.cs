@@ -10,6 +10,7 @@ namespace M3BasicGame.Ecs;
 public sealed class World
 {
     private readonly Dictionary<Type, IComponentStore> _stores = new();
+    private readonly HashSet<Entity> _entities = new();
     private int _lastId;
 
     private interface IComponentStore
@@ -18,17 +19,36 @@ public sealed class World
     }
 
     /// <summary>Создаёт сущность без компонентов. Идентификаторы не используются повторно.</summary>
-    public Entity Create() => new(++_lastId);
+    public Entity Create()
+    {
+        var entity = new Entity(++_lastId);
+        _entities.Add(entity);
+        return entity;
+    }
 
+    /// <summary>Сущность создана и ещё не уничтожена.</summary>
+    public bool Exists(Entity entity) => _entities.Contains(entity);
+
+    /// <summary>Уничтожает сущность вместе с компонентами. Повторный вызов ничего не делает.</summary>
     public void Destroy(Entity entity)
     {
+        if (!_entities.Remove(entity))
+            return;
+
         foreach (var store in _stores.Values)
             store.Remove(entity);
     }
 
     /// <summary>Добавляет компонент или заменяет существующий.</summary>
-    public void Set<T>(Entity entity, T component) where T : struct =>
+    /// <exception cref="InvalidOperationException">Сущность уже уничтожена.</exception>
+    public void Set<T>(Entity entity, T component) where T : struct
+    {
+        if (!Exists(entity))
+            throw new InvalidOperationException(
+                $"Нельзя добавить {typeof(T).Name}: {entity} не существует или уже уничтожена.");
+
         Store<T>().Components[entity] = component;
+    }
 
     /// <summary>Ссылка на компонент. Действительна, пока компоненты этого типа не добавляются и не удаляются.</summary>
     public ref T Get<T>(Entity entity) where T : struct
