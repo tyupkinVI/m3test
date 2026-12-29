@@ -14,7 +14,7 @@
 
   <Target Name="AddGeneratedContentAssets" AfterTargets="BuildContent" Condition="'$(DesignTimeBuild)' != 'true'">
     <ItemGroup>
-      <GeneratedAsset Include="$(ContentOutput)\Content\**\*" />
+      <GeneratedAsset Include="$(ContentOutput)\Content\**\*" Exclude="$(ContentOutput)\Content\Match3\**" />
       <ContentWithTargetPath Include="@(GeneratedAsset)">
         <TargetPath>Content\%(GeneratedAsset.RecursiveDir)%(GeneratedAsset.Filename)%(GeneratedAsset.Extension)</TargetPath>
         <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
