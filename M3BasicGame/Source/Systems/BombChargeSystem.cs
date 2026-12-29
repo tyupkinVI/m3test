@@ -6,10 +6,8 @@ using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;
 
-/// <summary>Сработавшая бомба не просто исчезает: раздувается и дрожит, а затем сжимается в точку.</summary>
 public sealed class BombChargeSystem : IUpdateSystem
 {
-    /// <summary>Какую часть времени исчезновения бомба раздувается.</summary>
     private const float SwellPart = 0.45f;
 
     private const float TrembleSpeed = 150;

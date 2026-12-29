@@ -6,7 +6,6 @@ using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;
 
-/// <summary>Трясёт поле, пока видны взрывы.</summary>
 public sealed class BoardShakeSystem : IUpdateSystem
 {
     private const float HorizontalSpeed = 95;

@@ -4,10 +4,8 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace M3BasicGame.Rendering;
 
-/// <summary>Создаёт белые круглые текстуры, прозрачность которых меняется от центра к краю.</summary>
 public static class RadialGradient
 {
-    /// <param name="stops">Непрозрачность на расстоянии Radius от центра (1 — край), по возрастанию расстояния.</param>
     public static Texture2D Create(GraphicsDevice graphicsDevice, int size, params (float Radius, float Opacity)[] stops)
     {
         var pixels = new Color[size * size];

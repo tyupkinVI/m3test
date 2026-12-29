@@ -5,7 +5,6 @@ using M3BasicGame.Ecs;
 
 namespace M3BasicGame.Scenes;
 
-/// <summary>Экран игры: мир и системы, которые выполняются в порядке перечисления.</summary>
 public sealed class Scene
 {
     private readonly World _world;
@@ -19,7 +18,6 @@ public sealed class Scene
         _drawSystems = drawSystems;
     }
 
-    /// <returns>Сцена, к которой нужно перейти, или null, если остаёмся в текущей.</returns>
     public SceneId? Update(in Frame frame)
     {
         foreach (var system in _updateSystems)

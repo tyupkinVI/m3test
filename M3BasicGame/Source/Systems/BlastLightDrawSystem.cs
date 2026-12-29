@@ -8,10 +8,8 @@ using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;
 
-/// <summary>Рисует отсвет взрыва на клетках, под элементами.</summary>
 public sealed class BlastLightDrawSystem : IDrawSystem
 {
-    /// <summary>Размер отсвета относительно области взрыва.</summary>
     private const float Size = 1.4f;
 
     private readonly GameAssets _assets;

@@ -4,7 +4,6 @@ using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;
 
-/// <summary>Выполняет просьбы об обмене: меняет клетки двух элементов и запускает их движение.</summary>
 public sealed class SwapSystem : IUpdateSystem
 {
     private readonly float _swapDuration;

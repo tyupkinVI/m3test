@@ -6,7 +6,6 @@ using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;
 
-/// <summary>Срабатывание бонуса Line: из исчезающего бонуса вылетают два Разрушителя.</summary>
 public sealed class LineBonusSystem : IUpdateSystem
 {
     private readonly int _boardSize;
@@ -20,7 +19,6 @@ public sealed class LineBonusSystem : IUpdateSystem
 
     public void Update(World world, in Frame frame)
     {
-        // Причина исчезновения не важна: бонус срабатывает и в ряду, и от другого Разрушителя.
         foreach (var entity in world.Query<Vanishing, LineBonus>())
         {
             if (world.Has<Activated>(entity))
@@ -38,7 +36,6 @@ public sealed class LineBonusSystem : IUpdateSystem
         }
     }
 
-    /// <param name="distance">Расстояние в клетках до первой клетки за краем поля.</param>
     private void Launch(World world, Destroyer destroyer, int distance)
     {
         var origin = destroyer.Origin;
@@ -56,16 +53,13 @@ public sealed class LineBonusSystem : IUpdateSystem
         });
     }
 
-    /// <summary>Время полёта. Разгон и полная скорость не зависят от расстояния, поэтому оба Разрушителя летят одинаково.</summary>
     private (float Duration, float AccelerationPart) GetFlightTime(int distance)
     {
-        // За время разгона пролетается половина того, что было бы пройдено на полной скорости.
         var acceleration = _settings.AccelerationDuration;
         var cruise = distance * _settings.CellDuration - acceleration / 2;
         if (cruise >= 0)
             return (acceleration + cruise, acceleration / (acceleration + cruise));
 
-        // До конца пути полная скорость не набирается.
         return (MathF.Sqrt(2 * distance * acceleration * _settings.CellDuration), 1);
     }
 }

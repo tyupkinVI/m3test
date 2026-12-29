@@ -6,7 +6,6 @@ using M3BasicGame.Settings;
 
 namespace M3BasicGame.Board;
 
-/// <summary>Создаёт сущности элементов и бонусов.</summary>
 public sealed class PieceFactory
 {
     private readonly BoardSettings _settings;
@@ -18,7 +17,6 @@ public sealed class PieceFactory
         _random = random;
     }
 
-    /// <summary>Заполняет пустое поле так, чтобы на нём не было готовых рядов.</summary>
     public void FillBoard(World world)
     {
         var kinds = new int[_settings.Size, _settings.Size];
@@ -34,11 +32,9 @@ public sealed class PieceFactory
         }
     }
 
-    /// <summary>Создаёт элемент, который принадлежит клетке, но виден в указанной позиции.</summary>
     public Entity CreateRandom(World world, Cell cell, Vector2 position) =>
         Create(world, cell, position, NextKind());
 
-    /// <summary>Создаёт бонус Line того же вида, что и элементы ряда.</summary>
     public Entity CreateLineBonus(World world, Cell cell, int kind, bool isHorizontal)
     {
         var entity = Create(world, cell, cell.ToVector2(), kind);
@@ -46,7 +42,6 @@ public sealed class PieceFactory
         return entity;
     }
 
-    /// <summary>Создаёт бонус Bomb того же вида, что и элементы ряда.</summary>
     public Entity CreateBombBonus(World world, Cell cell, int kind)
     {
         var entity = Create(world, cell, cell.ToVector2(), kind);
@@ -63,7 +58,6 @@ public sealed class PieceFactory
         return entity;
     }
 
-    // При заполнении по порядку AllCells достаточно проверить соседей слева и сверху.
     private bool EndsMatch(int[,] kinds, Cell cell, int columnStep, int rowStep)
     {
         for (var offset = 1; offset < _settings.MinMatchLength; offset++)

@@ -6,7 +6,6 @@ using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;
 
-/// <summary>Когда поле остановилось, ищет ряды и запускает их исчезновение.</summary>
 public sealed class MatchSystem : IUpdateSystem
 {
     private readonly BoardSettings _board;

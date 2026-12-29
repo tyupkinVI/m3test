@@ -6,11 +6,8 @@ using M3BasicGame.Settings;
 
 namespace M3BasicGame.Board;
 
-/// <summary>Ищет ряды одинаковых элементов.</summary>
 public static class MatchFinder
 {
-    /// <summary>Все горизонтальные и вертикальные ряды одинаковых элементов длиной от <see cref="BoardSettings.MinMatchLength"/>.</summary>
-    /// <param name="kindAt">Разновидность элемента в клетке или null, если клетка пуста.</param>
     public static List<Match> Find(BoardSettings settings, Func<Cell, int?> kindAt)
     {
         var matches = new List<Match>();

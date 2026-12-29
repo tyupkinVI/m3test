@@ -5,7 +5,6 @@ using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;
 
-/// <summary>Превращает клики по полю в выделение элемента, просьбу об обмене или срабатывание бонуса.</summary>
 public sealed class SelectionSystem : IUpdateSystem
 {
     private readonly BoardLayout _layout;
@@ -29,7 +28,6 @@ public sealed class SelectionSystem : IUpdateSystem
         var selected = FindSelected(world);
         BoardSelection.Clear(world);
 
-        // Обмен важнее срабатывания: иначе бонус нельзя было бы передвинуть.
         if (selected is { } first && world.Get<GridPosition>(first).Cell.IsAdjacentTo(cell))
             world.Set(world.Create(), new SwapRequest(first, clicked, IsRevert: false));
         else if (world.Has<LineBonus>(clicked) || world.Has<BombBonus>(clicked))

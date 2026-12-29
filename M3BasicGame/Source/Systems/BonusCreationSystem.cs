@@ -7,7 +7,6 @@ using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;
 
-/// <summary>Создаёт бонусы на месте длинных и пересёкшихся рядов.</summary>
 public sealed class BonusCreationSystem : IUpdateSystem
 {
     private readonly PieceFactory _pieceFactory;
@@ -30,7 +29,6 @@ public sealed class BonusCreationSystem : IUpdateSystem
 
     private void CreateBonuses(World world, IReadOnlyList<Match> matches)
     {
-        // Ряды ищутся, только когда поле стоит, поэтому сейчас исчезают лишь их элементы.
         var pieces = world.Query<Vanishing, GridPosition>()
             .ToDictionary(piece => world.Get<GridPosition>(piece).Cell);
         var crossed = new HashSet<Match>();
@@ -44,7 +42,6 @@ public sealed class BonusCreationSystem : IUpdateSystem
             crossed.Add(vertical);
         }
 
-        // Пересёкшиеся ряды уже дали Bomb, поэтому других бонусов не создают.
         foreach (var match in matches.Where(match => !crossed.Contains(match)))
         {
             var cell = match.Cells.MaxBy(cell => GetLastMoveNumber(world, pieces[cell]));

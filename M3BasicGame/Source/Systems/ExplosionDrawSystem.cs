@@ -9,25 +9,17 @@ using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;
 
-/// <summary>Рисует подготовку взрыва (бомба светлеет, к ней стягиваются искры) и сам взрыв: вспышку, шар, волну, искры.</summary>
 public sealed class ExplosionDrawSystem : IDrawSystem
 {
-    /// <summary>Торможение искр: чем больше, тем быстрее они останавливаются.</summary>
     private const float SparkDrag = 5.5f;
 
-    /// <summary>Падение искр, клеток в секунду за секунду.</summary>
     private const float SparkGravity = 3.6f;
 
-    /// <summary>За какое время пройден путь, который виден как след искры.</summary>
     private const float SparkTrail = 0.035f;
 
-    // Ниже размеры в клетках, а время и расстояние в долях от 0 до 1.
-
-    /// <summary>Белое свечение на бомбе перед взрывом.</summary>
     private const float BombGlowSize = 0.95f;
     private const float BombGlowOpacity = 0.8f;
 
-    // Искры, которые стягиваются к бомбе.
     private const float ChargeSparkMaxDelay = 0.35f;
     private const float ChargeSparkSpread = 0.4f;
     private const float ChargeSparkSize = 0.2f;
@@ -35,18 +27,15 @@ public sealed class ExplosionDrawSystem : IDrawSystem
     private static readonly ValueSpan ChargeSparkDistance = new(1.15f, 1.55f);
     private static readonly ValueSpan ChargeCoreSize = new(0.25f, 0.7f);
 
-    // Вспышка и шар с яркой серединой.
     private const float BallOpacity = 0.9f;
     private const float BallFading = 1.4f;
     private static readonly ValueSpan BallSize = new(0.8f, 4);
     private static readonly ValueSpan BallCoreSize = new(0.7f, 2.7f);
     private static readonly ValueSpan FlashSize = new(1.6f, 3.4f);
 
-    // Ударная волна.
     private const float WaveFading = 1.3f;
     private static readonly ValueSpan WaveSize = new(0.6f, 4.1f);
 
-    // Разлетающиеся искры.
     private const int SparkColorStep = 3;
     private const float SparkSpread = 0.5f;
     private const float SparkThinning = 0.7f;
@@ -62,7 +51,6 @@ public sealed class ExplosionDrawSystem : IDrawSystem
     private readonly BoardSettings _board;
     private readonly ExplosionEffectSettings _settings;
 
-    /// <summary>Во сколько раз область взрыва больше, чем 3x3, для которой подобраны размеры.</summary>
     private readonly float _areaScale;
 
     public ExplosionDrawSystem(GameAssets assets, BoardLayout layout, BoardSettings board, BombBonusSettings bomb)
@@ -107,7 +95,6 @@ public sealed class ExplosionDrawSystem : IDrawSystem
 
         for (var i = 0; i < _settings.ChargeSparkCount; i++)
         {
-            // Искры появляются не одновременно, но долетают до бомбы все вместе.
             var start = ChargeSparkMaxDelay * StableRandom.Get(seed, i, 0);
             var flight = (progress - start) / (1 - start);
             if (flight <= 0)
@@ -190,12 +177,10 @@ public sealed class ExplosionDrawSystem : IDrawSystem
     private void DrawGlow(SpriteBatch spriteBatch, Vector2 position, float size, Color color, float opacity) =>
         _layout.DrawInCell(spriteBatch, _assets.Glow, new Transform(position), size, GlowColor.Create(color, opacity));
 
-    /// <summary>Путь искры от центра: торможение о воздух и падение.</summary>
     private static Vector2 GetSparkPath(Vector2 velocity, float time) =>
         velocity * (1 - MathF.Exp(-SparkDrag * time)) / SparkDrag
         + new Vector2(0, SparkGravity * time * time / 2);
 
-    /// <summary>Направление одной из искр: они разлетаются по кругу, но не идеально ровно.</summary>
     private static Vector2 GetDirection(int index, int count, float shift)
     {
         var angle = MathHelper.TwoPi * index / count + shift;

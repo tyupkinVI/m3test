@@ -5,7 +5,6 @@ using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;
 
-/// <summary>Покачивает выделенный элемент и меняет его размер.</summary>
 public sealed class SelectionAnimationSystem : IUpdateSystem
 {
     private readonly SelectionAnimationSettings _settings;

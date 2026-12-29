@@ -5,10 +5,8 @@ using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;
 
-/// <summary>Оставляет за Разрушителями след из тающих частиц.</summary>
 public sealed class DestroyerTrailSystem : IUpdateSystem
 {
-    /// <summary>Расстояние между частицами в клетках: они перекрываются и сливаются в сплошную полосу.</summary>
     private const float Spacing = 0.1f;
 
     private readonly float _duration;
@@ -30,7 +28,6 @@ public sealed class DestroyerTrailSystem : IUpdateSystem
 
         for (; destroyer.TrailCount < count; destroyer.TrailCount++)
         {
-            // Разрушитель прошёл эти точки в разные моменты кадра: без этого след был бы ступенчатым.
             var age = seconds * (count - 1 - destroyer.TrailCount) / (count - first);
 
             var particle = world.Create();

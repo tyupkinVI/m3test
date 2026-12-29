@@ -8,7 +8,6 @@ using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;
 
-/// <summary>Рисует клетки поля и подсвечивает клетку выделенного элемента.</summary>
 public sealed class CellDrawSystem : IDrawSystem
 {
     private readonly GameAssets _assets;

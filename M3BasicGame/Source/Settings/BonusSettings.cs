@@ -3,7 +3,6 @@ using Microsoft.Xna.Framework;
 
 namespace M3BasicGame.Settings;
 
-/// <summary>Настройки бонусов: bonuses.json.</summary>
 public sealed record BonusSettings
 {
     public required LineBonusSettings Line { get; init; }
@@ -30,7 +29,6 @@ public sealed record BonusSettings
 
 public sealed record LineBonusSettings
 {
-    /// <summary>Длина ряда, который создаёт бонус.</summary>
     public required int MatchLength { get; init; }
 
     public required string Texture { get; init; }
@@ -41,25 +39,20 @@ public sealed record LineBonusSettings
 
 public sealed record BombBonusSettings
 {
-    /// <summary>Наименьшая длина ряда, который создаёт бонус.</summary>
     public required int MatchLength { get; init; }
 
     public required string Texture { get; init; }
     public required float Scale { get; init; }
 
-    /// <summary>Сколько клеток вокруг бонуса разрушает взрыв: 1 — квадрат 3x3.</summary>
     public required int ExplosionRadius { get; init; }
 
-    /// <summary>Время от срабатывания до взрыва в секундах.</summary>
     public required float ExplosionDelay { get; init; }
 
     public required ExplosionEffectSettings Effect { get; init; }
 }
 
-/// <summary>Вид взрыва. Время в секундах, размеры и расстояния в клетках.</summary>
 public sealed record ExplosionEffectSettings
 {
-    /// <summary>Насколько бомба раздувается перед взрывом: 0.3 — на 30 %.</summary>
     public required float SwellAmount { get; init; }
 
     public required float TrembleDistance { get; init; }
@@ -77,7 +70,6 @@ public sealed record ExplosionEffectSettings
 
     public required int SparkCount { get; init; }
 
-    /// <summary>Наибольшая начальная скорость искры, клеток в секунду.</summary>
     public required float SparkSpeed { get; init; }
 
     public required float SparkDuration { get; init; }
@@ -85,15 +77,12 @@ public sealed record ExplosionEffectSettings
 
     public required float ThrowDistance { get; init; }
 
-    /// <summary>Поворот отброшенного элемента в радианах.</summary>
     public required float ThrowAngle { get; init; }
 
-    /// <summary>Размах тряски поля в пикселях.</summary>
     public required float ShakeAmplitude { get; init; }
 
     public required float ShakeDuration { get; init; }
 
-    /// <summary>Сколько длится самая долгая часть эффекта после взрыва.</summary>
     public float TotalDuration =>
         new[] { FlashDuration, BallDuration, WaveDuration, LightDuration, SparkDuration, ShakeDuration }.Max();
 

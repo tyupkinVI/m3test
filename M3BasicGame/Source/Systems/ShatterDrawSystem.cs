@@ -9,37 +9,28 @@ using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;
 
-/// <summary>Рисует уничтожение элемента: белую вспышку, а затем разлетающиеся куски его картинки.</summary>
 public sealed class ShatterDrawSystem : IDrawSystem
 {
-    /// <summary>Насколько элемент увеличивается во время вспышки.</summary>
     private const float Swell = 0.1f;
 
     private const float FlashOpacity = 0.75f;
 
-    /// <summary>За сколько секунд осколки остывают от белого до своего цвета.</summary>
     private const float CoolingDuration = 0.12f;
 
     private const float GlowDuration = 0.22f;
 
-    /// <summary>Торможение осколков: чем больше, тем быстрее они останавливаются.</summary>
     private const float Drag = 3.5f;
 
-    /// <summary>Начальная скорость вверх относительно наибольшей скорости разлёта.</summary>
     private const float Lift = 0.14f;
 
     private static readonly ValueSpan GlowSize = new(0.9f, 1.6f);
 
-    /// <summary>Разброс направления осколков в радианах.</summary>
     private const float PartSpread = 0.9f;
 
-    /// <summary>Насколько осколок уменьшается к концу полёта.</summary>
     private const float PartShrinking = 0.75f;
 
-    /// <summary>Скорость среднего осколка относительно остальных.</summary>
     private const float CentralPartSpeed = 0.3f;
 
-    // Доля от наибольшего времени жизни и наибольшей скорости из настроек.
     private static readonly ValueSpan PartDurationPart = new(0.6f, 1);
     private static readonly ValueSpan PartSpeedPart = new(0.5f, 1);
 
@@ -113,7 +104,6 @@ public sealed class ShatterDrawSystem : IDrawSystem
         if (progress >= 1)
             return;
 
-        // Размер осколка и его место в целой картинке, в клетках.
         var size = _board.PieceScale * (1 + Swell) / count;
         var start = (part.ToVector2() - new Vector2((count - 1) / 2f)) * size;
 
@@ -135,7 +125,6 @@ public sealed class ShatterDrawSystem : IDrawSystem
 
         void Draw(Texture2D texture, float partOpacity)
         {
-            // Границы кусков считаются от краёв картинки, чтобы не терять пиксели при делении с остатком.
             var from = new Point(texture.Width * part.X / count, texture.Height * part.Y / count);
             var to = new Point(texture.Width * (part.X + 1) / count, texture.Height * (part.Y + 1) / count);
             var source = new Rectangle(from, to - from);
@@ -145,7 +134,6 @@ public sealed class ShatterDrawSystem : IDrawSystem
         }
     }
 
-    /// <summary>Осколок летит от центра элемента с небольшим случайным отклонением, средний — почти на месте.</summary>
     private Vector2 GetVelocity(Vector2 start, int seed, int index)
     {
         var angle = MathF.Atan2(start.Y, start.X) + PartSpread * (StableRandom.Get(seed, index, 2) - 0.5f);

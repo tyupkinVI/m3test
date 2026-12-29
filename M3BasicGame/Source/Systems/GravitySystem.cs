@@ -7,7 +7,6 @@ using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;
 
-/// <summary>Опускает элементы на пустые места и осыпает новые из-за верхнего края поля.</summary>
 public sealed class GravitySystem : IUpdateSystem
 {
     private readonly PieceFactory _pieceFactory;
@@ -34,7 +33,6 @@ public sealed class GravitySystem : IUpdateSystem
         }
     }
 
-    /// <returns>Количество пустых клеток, оставшихся наверху столбца.</returns>
     private int DropPieces(World world, BoardGrid grid, int column)
     {
         var emptyCount = 0;
@@ -64,7 +62,6 @@ public sealed class GravitySystem : IUpdateSystem
         var from = world.Get<Transform>(piece).Position;
         var to = target.ToVector2();
 
-        // Одинаковое ускорение у всех элементов: они не обгоняют друг друга в столбце.
         var duration = _oneCellFallDuration * MathF.Sqrt(to.Y - from.Y);
 
         world.Set(piece, new GridPosition(target));

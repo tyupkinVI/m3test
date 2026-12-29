@@ -2,7 +2,6 @@ using Microsoft.Xna.Framework;
 
 namespace M3BasicGame.Settings;
 
-/// <summary>Настройки окна: window.json.</summary>
 public sealed record WindowSettings
 {
     public required string Title { get; init; }

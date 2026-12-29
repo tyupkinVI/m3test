@@ -7,7 +7,6 @@ using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;
 
-/// <summary>Когда время вышло и последний ход доигран, показывает сообщение с кнопкой возврата в меню.</summary>
 public sealed class GameOverSystem : IUpdateSystem
 {
     private readonly BoardLayout _layout;
@@ -32,7 +31,6 @@ public sealed class GameOverSystem : IUpdateSystem
             _settings.PanelWidth, _settings.PanelHeight);
         world.Set(world.Create(), new GameOverMessage(panel));
 
-        // Кнопка — по центру нижней половины панели, текст рисуется в верхней.
         var button = _settings.OkButton;
         var buttonBounds = new Rectangle(
             center.X - button.Width / 2, center.Y + (_settings.PanelHeight / 2 - button.Height) / 2,

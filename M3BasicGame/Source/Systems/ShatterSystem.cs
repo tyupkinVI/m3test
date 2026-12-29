@@ -4,7 +4,6 @@ using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;
 
-/// <summary>Раскалывает обычные элементы, которые начали исчезать.</summary>
 public sealed class ShatterSystem : IUpdateSystem
 {
     private readonly float _duration;
@@ -27,7 +26,6 @@ public sealed class ShatterSystem : IUpdateSystem
         }
     }
 
-    /// <summary>Бонусы и элементы, отброшенные взрывом, исчезают по-своему.</summary>
     private static bool IsPlain(World world, Entity entity) =>
         !world.Has<LineBonus>(entity) && !world.Has<BombBonus>(entity) && !world.Has<Thrown>(entity);
 }

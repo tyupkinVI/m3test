@@ -7,7 +7,6 @@ using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;
 
-/// <summary>Уничтожает элементы, над которыми пролетели Разрушители, и убирает долетевших до края поля.</summary>
 public sealed class DestroyerSystem : IUpdateSystem
 {
     private readonly int _boardSize;
@@ -26,7 +25,6 @@ public sealed class DestroyerSystem : IUpdateSystem
             var position = world.Get<Transform>(entity).Position;
             var reachedCells = (int)MathF.Round(Vector2.Distance(destroyer.Origin.ToVector2(), position));
 
-            // За один кадр можно пролететь несколько клеток, пропускать их нельзя.
             while (destroyer.PassedCells < reachedCells)
             {
                 destroyer.PassedCells++;

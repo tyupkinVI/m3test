@@ -5,7 +5,6 @@ using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;
 
-/// <summary>Сжимает исчезающие элементы и уничтожает их, когда анимация закончилась.</summary>
 public sealed class VanishingSystem : IUpdateSystem
 {
     private readonly float _duration;

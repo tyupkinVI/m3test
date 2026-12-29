@@ -15,7 +15,6 @@ public class M3Game : Game
     private readonly GraphicsDeviceManager _graphics;
     private MouseState _previousMouse;
 
-    // Создаются в LoadContent, который вызывается до первого кадра.
     private SpriteBatch _spriteBatch = null!;
     private SceneFactory _sceneFactory = null!;
     private Scene _scene = null!;

@@ -8,7 +8,6 @@ using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;
 
-/// <summary>Рисует светящийся след Разрушителей: он сужается и тает.</summary>
 public sealed class DestroyerTrailDrawSystem : IDrawSystem
 {
     private readonly GameAssets _assets;

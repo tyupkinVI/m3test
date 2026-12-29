@@ -9,7 +9,6 @@ using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;
 
-/// <summary>Рисует Разрушителей поверх элементов, в цвет их бонуса.</summary>
 public sealed class DestroyerDrawSystem : IDrawSystem
 {
     private readonly GameAssets _assets;
@@ -34,7 +33,6 @@ public sealed class DestroyerDrawSystem : IDrawSystem
             var destroyer = world.Get<Destroyer>(entity);
             var transform = world.Get<Transform>(entity);
 
-            // На картинке Разрушитель летит вверх.
             transform.Rotation = MathF.Atan2(destroyer.RowStep, destroyer.ColumnStep) + MathHelper.PiOver2;
             _layout.DrawInCell(spriteBatch, _assets.Destroyer, transform, _settings.DestroyerScale,
                 _board.Pieces[destroyer.Kind].Color);

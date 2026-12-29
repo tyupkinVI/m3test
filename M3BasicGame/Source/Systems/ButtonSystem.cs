@@ -3,7 +3,6 @@ using M3BasicGame.Ecs;
 
 namespace M3BasicGame.Systems;
 
-/// <summary>Подсвечивает кнопку под курсором и по клику просит открыть её сцену.</summary>
 public sealed class ButtonSystem : IUpdateSystem
 {
     public void Update(World world, in Frame frame)

@@ -2,7 +2,6 @@ using Microsoft.Xna.Framework;
 
 namespace M3BasicGame.Settings;
 
-/// <summary>Строка с очками и временем: hud.json.</summary>
 public sealed record HudSettings
 {
     public required int Height { get; init; }

@@ -1,8 +1,5 @@
 <Project>
 
-  <!--
-    Fills in the $(...) tokens in Info.plist next to this file from Identity.props, and writes the result to the build and publish output.
-  -->
 
   <PropertyGroup>
     <MacBundleManifestTemplate>$(MSBuildThisFileDirectory)Info.plist</MacBundleManifestTemplate>

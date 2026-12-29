@@ -5,7 +5,6 @@ using M3BasicGame.Ecs;
 
 namespace M3BasicGame.Systems;
 
-/// <summary>Передвигает сущности с компонентом <see cref="Movement"/> и запоминает, какие двигались последними.</summary>
 public sealed class MovementSystem : IUpdateSystem
 {
     public void Update(World world, in Frame frame)

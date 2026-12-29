@@ -10,7 +10,6 @@ using M3BasicGame.Settings;
 
 namespace M3BasicGame;
 
-/// <summary>Графика, общая для всех экранов.</summary>
 public sealed class GameAssets
 {
     public GameAssets(ContentManager content, GraphicsDevice graphicsDevice, GameSettings settings)
@@ -37,34 +36,24 @@ public sealed class GameAssets
 
     public SpriteFont Font { get; }
 
-    /// <summary>Текстуры элементов, индекс — <see cref="Piece.Kind"/>.</summary>
     public Texture2D[] Pieces { get; }
 
-    /// <summary>Те же элементы, залитые белым: для вспышки.</summary>
     public Texture2D[] PieceSilhouettes { get; }
 
-    /// <summary>Бонус Line, нарисованный горизонтально.</summary>
     public Texture2D LineBonus { get; }
 
-    /// <summary>Бонус Bomb.</summary>
     public Texture2D BombBonus { get; }
 
-    /// <summary>Разрушитель, летящий вверх.</summary>
     public Texture2D Destroyer { get; }
 
-    /// <summary>Белый пиксель для рисования прямоугольников.</summary>
     public Texture2D Pixel { get; }
 
-    /// <summary>Мягкое круглое свечение.</summary>
     public Texture2D Glow { get; }
 
-    /// <summary>Круг с чётким краем: вытянутый, он становится искрой.</summary>
     public Texture2D Spark { get; }
 
-    /// <summary>Кольцо ударной волны, которое окрашивается в цвет взрыва.</summary>
     public Texture2D Wave { get; }
 
-    /// <summary>Тонкий белый гребень волны, рисуется поверх <see cref="Wave"/>.</summary>
     public Texture2D WaveCrest { get; }
 
     private static Texture2D CreateSilhouette(Texture2D texture)

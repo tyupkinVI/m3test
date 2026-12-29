@@ -2,7 +2,6 @@ using Microsoft.Xna.Framework;
 
 namespace M3BasicGame.Settings;
 
-/// <summary>Настройки главного меню: menu.json.</summary>
 public sealed record MenuSettings
 {
     public required ButtonSettings PlayButton { get; init; }

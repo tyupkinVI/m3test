@@ -7,7 +7,6 @@ using M3BasicGame.Systems;
 
 namespace M3BasicGame.Scenes;
 
-/// <summary>Собирает сцены: создаёт начальные сущности и задаёт набор и порядок систем.</summary>
 public sealed class SceneFactory
 {
     private readonly GameAssets _assets;

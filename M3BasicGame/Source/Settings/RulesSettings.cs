@@ -1,9 +1,7 @@
 namespace M3BasicGame.Settings;
 
-/// <summary>Правила игры: rules.json.</summary>
 public sealed record RulesSettings
 {
-    /// <summary>Длительность игры в секундах.</summary>
     public required float GameDuration { get; init; }
 
     public required int PointsPerPiece { get; init; }

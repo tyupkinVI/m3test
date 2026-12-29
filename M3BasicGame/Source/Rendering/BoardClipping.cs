@@ -6,7 +6,6 @@ using M3BasicGame.Ecs;
 
 namespace M3BasicGame.Rendering;
 
-/// <summary>Рисование, обрезанное по границам поля и смещённое его тряской.</summary>
 public static class BoardClipping
 {
     private static readonly RasterizerState ClippingRasterizer = new() { ScissorTestEnable = true };

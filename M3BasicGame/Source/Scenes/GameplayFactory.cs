@@ -8,7 +8,6 @@ using M3BasicGame.Systems;
 
 namespace M3BasicGame.Scenes;
 
-/// <summary>Собирает игровую логику без отрисовки: ей не нужны ни окно, ни графика.</summary>
 public sealed class GameplayFactory
 {
     private readonly GameSettings _settings;
@@ -23,7 +22,6 @@ public sealed class GameplayFactory
 
     public BoardLayout Layout { get; }
 
-    /// <summary>Мир в начале игры: заполненное поле, очки и время.</summary>
     public World CreateWorld()
     {
         var world = new World();
@@ -44,9 +42,6 @@ public sealed class GameplayFactory
         var bonuses = _settings.Bonuses;
         var animation = _settings.Animation;
 
-        // Порядок важен: сначала завершаются анимации, затем поле реагирует на их результат,
-        // и только если оно успокоилось, принимается клик игрока или заканчивается игра.
-        // Бонусы и очки идут после клика, потому что клик тоже запускает бонусы.
         List<IUpdateSystem> systems =
         [
             new CountdownSystem(),

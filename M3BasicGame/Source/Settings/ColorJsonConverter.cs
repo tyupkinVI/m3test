@@ -6,7 +6,6 @@ using Microsoft.Xna.Framework;
 
 namespace M3BasicGame.Settings;
 
-/// <summary>Читает цвет в виде "#RRGGBB".</summary>
 public sealed class ColorJsonConverter : JsonConverter<Color>
 {
     public override Color Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)

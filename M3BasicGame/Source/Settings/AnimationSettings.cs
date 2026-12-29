@@ -1,6 +1,5 @@
 namespace M3BasicGame.Settings;
 
-/// <summary>Настройки анимаций: animation.json. Длительности в секундах.</summary>
 public sealed record AnimationSettings
 {
     public required float SwapDuration { get; init; }
@@ -20,16 +19,12 @@ public sealed record AnimationSettings
     }
 }
 
-/// <summary>Полёт Разрушителя.</summary>
 public sealed record DestroyerAnimationSettings
 {
-    /// <summary>Время полёта через одну клетку на полной скорости.</summary>
     public required float CellDuration { get; init; }
 
-    /// <summary>Время разгона до полной скорости.</summary>
     public required float AccelerationDuration { get; init; }
 
-    /// <summary>За сколько тает след.</summary>
     public required float TrailDuration { get; init; }
 
     public required float TrailOpacity { get; init; }
@@ -45,23 +40,18 @@ public sealed record DestroyerAnimationSettings
     }
 }
 
-/// <summary>Раскалывание уничтоженного элемента на осколки. Расстояния в клетках.</summary>
 public sealed record ShatterAnimationSettings
 {
     public required float FlashDuration { get; init; }
 
-    /// <summary>На сколько осколков делится сторона картинки.</summary>
     public required int PartsPerSide { get; init; }
 
-    /// <summary>Наибольшая начальная скорость осколка, клеток в секунду.</summary>
     public required float PartSpeed { get; init; }
 
-    /// <summary>Наибольшая скорость вращения осколка, радиан в секунду.</summary>
     public required float PartSpin { get; init; }
 
     public required float PartGravity { get; init; }
 
-    /// <summary>Наибольшее время жизни осколка.</summary>
     public required float PartDuration { get; init; }
 
     public required float GlowOpacity { get; init; }
@@ -79,7 +69,6 @@ public sealed record ShatterAnimationSettings
     }
 }
 
-/// <summary>Анимация выделенного элемента.</summary>
 public sealed record SelectionAnimationSettings
 {
     public required float SwingAngle { get; init; }

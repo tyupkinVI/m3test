@@ -13,7 +13,6 @@ catch (SettingsException exception)
 {
     Console.Error.WriteLine(exception.Message);
 
-    // У оконного приложения нет консоли, поэтому при запуске двойным щелчком нужно окно с сообщением.
     if (OperatingSystem.IsWindows())
         NativeMethods.MessageBox(0, exception.Message, "Ошибка в настройках", NativeMethods.ErrorIcon);
 

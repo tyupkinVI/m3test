@@ -9,7 +9,6 @@ using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;
 
-/// <summary>Рисует целые элементы, а вместо бонусов — их картинки в цвет элемента, обрезая то, что ещё не влетело на поле.</summary>
 public sealed class PieceDrawSystem : IDrawSystem
 {
     private readonly GameAssets _assets;
@@ -31,7 +30,6 @@ public sealed class PieceDrawSystem : IDrawSystem
 
         var entities = world.Query<Piece, Transform>();
 
-        // Новый бонус рисуется поверх исчезающего элемента, вместо которого он появился.
         foreach (var entity in entities.Where(entity => !IsBonus(world, entity) && !world.Has<Shattered>(entity)))
             _layout.DrawInCell(spriteBatch, _assets.Pieces[world.Get<Piece>(entity).Kind],
                 world.Get<Transform>(entity), _board.PieceScale);
@@ -56,7 +54,6 @@ public sealed class PieceDrawSystem : IDrawSystem
             return;
         }
 
-        // На картинке бонус горизонтальный.
         if (!world.Get<LineBonus>(entity).IsHorizontal)
             transform.Rotation += MathHelper.PiOver2;
 

@@ -2,7 +2,6 @@ using Microsoft.Xna.Framework;
 
 namespace M3BasicGame.Settings;
 
-/// <summary>Сообщение об окончании игры: game-over.json.</summary>
 public sealed record GameOverSettings
 {
     private const string FileName = "game-over.json";
@@ -13,10 +12,8 @@ public sealed record GameOverSettings
     public required int PanelHeight { get; init; }
     public required Color PanelColor { get; init; }
 
-    /// <summary>Затемнение поля под панелью, от 0 до 1.</summary>
     public required float BoardShade { get; init; }
 
-    /// <summary>Сколько секунд кнопка не реагирует на клики после появления.</summary>
     public required float ClickDelay { get; init; }
 
     public required ButtonSettings OkButton { get; init; }

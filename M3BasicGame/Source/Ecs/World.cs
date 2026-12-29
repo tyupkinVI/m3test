@@ -6,7 +6,6 @@ using System.Runtime.InteropServices;
 
 namespace M3BasicGame.Ecs;
 
-/// <summary>Хранилище сущностей и их компонентов.</summary>
 public sealed class World
 {
     private readonly Dictionary<Type, IComponentStore> _stores = new();
@@ -18,7 +17,6 @@ public sealed class World
         void Remove(Entity entity);
     }
 
-    /// <summary>Создаёт сущность без компонентов. Идентификаторы не используются повторно.</summary>
     public Entity Create()
     {
         var entity = new Entity(++_lastId);
@@ -26,10 +24,8 @@ public sealed class World
         return entity;
     }
 
-    /// <summary>Сущность создана и ещё не уничтожена.</summary>
     public bool Exists(Entity entity) => _entities.Contains(entity);
 
-    /// <summary>Уничтожает сущность вместе с компонентами. Повторный вызов ничего не делает.</summary>
     public void Destroy(Entity entity)
     {
         if (!_entities.Remove(entity))
@@ -39,8 +35,6 @@ public sealed class World
             store.Remove(entity);
     }
 
-    /// <summary>Добавляет компонент или заменяет существующий.</summary>
-    /// <exception cref="InvalidOperationException">Сущность уже уничтожена.</exception>
     public void Set<T>(Entity entity, T component) where T : struct
     {
         if (!Exists(entity))
@@ -50,7 +44,6 @@ public sealed class World
         Store<T>().Components[entity] = component;
     }
 
-    /// <summary>Ссылка на компонент. Действительна, пока компоненты этого типа не добавляются и не удаляются.</summary>
     public ref T Get<T>(Entity entity) where T : struct
     {
         ref var component = ref CollectionsMarshal.GetValueRefOrNullRef(Store<T>().Components, entity);
@@ -64,13 +57,10 @@ public sealed class World
 
     public void Remove<T>(Entity entity) where T : struct => Store<T>().Remove(entity);
 
-    /// <summary>Есть ли хотя бы одна сущность с таким компонентом.</summary>
     public bool Any<T>() where T : struct => Store<T>().Components.Count > 0;
 
-    /// <summary>Сущности с компонентом. Возвращает копию списка, поэтому при обходе мир можно менять.</summary>
     public List<Entity> Query<T>() where T : struct => Store<T>().Components.Keys.ToList();
 
-    /// <summary>Сущности, у которых есть оба компонента. Тоже копия списка.</summary>
     public List<Entity> Query<T1, T2>() where T1 : struct where T2 : struct =>
         Store<T1>().Components.Keys.Where(Has<T2>).ToList();
 

@@ -4,10 +4,8 @@ using Microsoft.Xna.Framework;
 
 namespace M3BasicGame.Settings;
 
-/// <summary>Настройки поля: board.json.</summary>
 public sealed record BoardSettings
 {
-    // С меньшим числом разновидностей поле не всегда можно заполнить без готовых рядов.
     private const int MinKindCount = 3;
 
     public required int Size { get; init; }
@@ -19,10 +17,8 @@ public sealed record BoardSettings
     public required Color CellColor { get; init; }
     public required Color SelectedCellColor { get; init; }
 
-    /// <summary>Количество разновидностей элементов.</summary>
     public int KindCount => Pieces.Count;
 
-    /// <summary>Сторона поля в пикселях.</summary>
     public int PixelSize => Size * CellSize;
 
     public void Validate()
@@ -40,11 +36,9 @@ public sealed record BoardSettings
     }
 }
 
-/// <summary>Разновидность элемента.</summary>
 public sealed record PieceSettings
 {
     public required string Texture { get; init; }
 
-    /// <summary>Цвет, в который окрашиваются бонусы этой разновидности.</summary>
     public required Color Color { get; init; }
 }

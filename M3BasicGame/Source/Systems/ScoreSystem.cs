@@ -4,7 +4,6 @@ using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;
 
-/// <summary>Начисляет очки за каждый элемент, который начал исчезать, независимо от причины.</summary>
 public sealed class ScoreSystem : IUpdateSystem
 {
     private readonly int _pointsPerPiece;

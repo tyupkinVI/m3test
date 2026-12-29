@@ -4,7 +4,6 @@ using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;
 
-/// <summary>Срабатывание бонуса Bomb: на месте исчезающего бонуса начинается отсчёт до взрыва.</summary>
 public sealed class BombBonusSystem : IUpdateSystem
 {
     private readonly float _explosionDelay;
@@ -13,7 +12,6 @@ public sealed class BombBonusSystem : IUpdateSystem
 
     public void Update(World world, in Frame frame)
     {
-        // Причина исчезновения не важна: ряд, Разрушитель или другой взрыв.
         foreach (var entity in world.Query<Vanishing, BombBonus>())
         {
             if (world.Has<Activated>(entity))

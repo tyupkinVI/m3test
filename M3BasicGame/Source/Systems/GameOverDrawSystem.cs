@@ -7,7 +7,6 @@ using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;
 
-/// <summary>Затемняет поле и рисует панель с сообщением об окончании игры.</summary>
 public sealed class GameOverDrawSystem : IDrawSystem
 {
     private readonly GameAssets _assets;

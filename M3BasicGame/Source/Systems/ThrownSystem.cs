@@ -5,7 +5,6 @@ using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;
 
-/// <summary>Отодвигает от центра взрыва и поворачивает элементы, которые он уничтожил.</summary>
 public sealed class ThrownSystem : IUpdateSystem
 {
     private readonly ExplosionEffectSettings _settings;

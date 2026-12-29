@@ -7,7 +7,6 @@ using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;
 
-/// <summary>Рисует над полем очки слева и оставшееся время справа.</summary>
 public sealed class HudDrawSystem : IDrawSystem
 {
     private readonly GameAssets _assets;
@@ -28,7 +27,6 @@ public sealed class HudDrawSystem : IDrawSystem
 
         foreach (var entity in world.Query<Countdown>())
         {
-            // Округление вверх: 0 появляется только тогда, когда время действительно вышло.
             var seconds = (int)Math.Ceiling(world.Get<Countdown>(entity).Remaining);
             DrawText(spriteBatch, $"{_settings.TimeLabel}{seconds}", isRightAligned: true);
         }

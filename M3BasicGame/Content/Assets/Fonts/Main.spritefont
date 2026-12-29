@@ -12,7 +12,6 @@
         <Start>&#32;</Start>
         <End>&#126;</End>
       </CharacterRegion>
-      <!-- Кириллица -->
       <CharacterRegion>
         <Start>&#1024;</Start>
         <End>&#1119;</End>

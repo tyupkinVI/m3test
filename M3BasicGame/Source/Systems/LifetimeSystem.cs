@@ -3,7 +3,6 @@ using M3BasicGame.Ecs;
 
 namespace M3BasicGame.Systems;
 
-/// <summary>Уничтожает сущности, время жизни которых вышло.</summary>
 public sealed class LifetimeSystem : IUpdateSystem
 {
     public void Update(World world, in Frame frame)

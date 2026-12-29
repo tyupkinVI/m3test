@@ -7,7 +7,6 @@ using M3BasicGame.Settings;
 
 namespace M3BasicGame.Systems;
 
-/// <summary>Отсчитывает время до взрывов и уничтожает элементы вокруг.</summary>
 public sealed class ExplosionSystem : IUpdateSystem
 {
     private readonly int _boardSize;
@@ -54,7 +53,6 @@ public sealed class ExplosionSystem : IUpdateSystem
 
             world.Set(piece, new Vanishing());
 
-            // Задетая бомба остаётся на месте: у неё своя анимация перед взрывом.
             if (!world.Has<BombBonus>(piece))
                 world.Set(piece, new Thrown((cell.ToVector2() - center.ToVector2()) / _radius));
         }

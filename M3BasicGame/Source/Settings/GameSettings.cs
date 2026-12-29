@@ -6,7 +6,6 @@ using Microsoft.Xna.Framework;
 
 namespace M3BasicGame.Settings;
 
-/// <summary>Все настройки игры. Читаются из папки Settings рядом с исполняемым файлом.</summary>
 public sealed record GameSettings(
     WindowSettings Window,
     RulesSettings Rules,
@@ -20,7 +19,6 @@ public sealed record GameSettings(
 {
     private const string Directory = "Settings";
 
-    // Опечатка в имени параметра или его отсутствие — ошибка, а не молчаливое значение по умолчанию.
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
@@ -31,7 +29,6 @@ public sealed record GameSettings(
         Converters = { new ColorJsonConverter() }
     };
 
-    /// <exception cref="SettingsException">Файла нет, он не читается или содержит недопустимое значение.</exception>
     public static GameSettings Load()
     {
         var settings = new GameSettings(
